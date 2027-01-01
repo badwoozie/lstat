@@ -38,15 +38,29 @@ curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/instal
 
 Installs the latest release binary to `/usr/local/bin/lstat` (uses `sudo` only if needed).
 
-### Linux (sudo apt / .deb)
+### Linux (sudo apt install via APT repo)
 
-Download the `.deb` from [Releases](https://github.com/badwoozie/lstat/releases/latest), then:
+Ubuntu 24.04+ (glibc >= 2.39), x86_64:
+
+```bash
+echo "deb [trusted=yes] https://badwoozie.github.io/lstat/apt stable main" | sudo tee /etc/apt/sources.list.d/lstat.list
+sudo apt update
+sudo apt install lstat
+```
+
+Or one-line `.deb` install via curl + `sudo apt install ./...`:
+
+```bash
+curl -fsSL https://api.github.com/repos/badwoozie/lstat/releases/latest | grep -oE 'https://[^"]*amd64\.deb' | head -n1 | xargs -I{} bash -c 'curl -fL "{}" -o /tmp/lstat.deb && sudo apt install -y /tmp/lstat.deb'
+```
+
+Or manual `.deb` download from [Releases](https://github.com/badwoozie/lstat/releases/latest):
 
 ```bash
 sudo apt install ./lstat_*_amd64.deb
 ```
 
-(You can also use `sudo dpkg -i ./lstat_*_amd64.deb`.)
+> Prebuilt Linux packages are built on `ubuntu-latest` (glibc >= 2.39). For older distros (e.g. Ubuntu 22.04), use `cargo install --git https://github.com/badwoozie/lstat.git` or build from source.
 
 ### Linux (manual binary)
 

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 REPO="badwoozie/lstat"
@@ -9,7 +9,7 @@ need() { command -v "$1" >/dev/null 2>&1; }
 
 if [ "$(uname -s)" != "Linux" ]; then
   echo "This installer currently supports Linux only." >&2
-  echo "For Windows, use the PowerShell installer from README." >&2
+  echo "For Windows, run: irm https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install.ps1 | iex" >&2
   exit 1
 fi
 
@@ -19,7 +19,6 @@ case "$arch" in
   aarch64|arm64) asset="lstat-linux-aarch64.tar.gz" ;;
   *)
     echo "Unsupported architecture: $arch" >&2
-    echo "Install from source: cargo install --path ." >&2
     exit 1
     ;;
 esac
@@ -47,8 +46,7 @@ if [ -z "$bin_path" ]; then
 fi
 
 chmod +x "$bin_path"
-mkdir -p "$INSTALL_DIR" 2>/dev/null || true
-if [ -w "$INSTALL_DIR" ]; then
+if [ -w "$INSTALL_DIR" ] 2>/dev/null; then
   install -m 0755 "$bin_path" "$INSTALL_DIR/$BIN"
 else
   sudo install -m 0755 "$bin_path" "$INSTALL_DIR/$BIN"
