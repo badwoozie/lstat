@@ -16,7 +16,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 api="https://api.github.com/repos/${REPO}/releases/latest"
 echo "Finding latest .deb release..."
-url=$(curl -fsSL "$api" | grep -oE "https://[^\"]*${pattern}" | head -n1)
+url=$(curl -fsSL "$api" | grep -oE "\"browser_download_url\":[[:space:]]*\"https://[^\"]*${pattern}\"" | head -n1 | sed -E 's/.*"([^"]+)"$/\1/')
 if [ -z "$url" ]; then
   echo "No .deb asset found for $ARCH" >&2
   echo "See: https://github.com/${REPO}/releases" >&2
