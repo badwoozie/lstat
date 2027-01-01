@@ -10,7 +10,7 @@ Description: Cross-platform terminal task manager / system monitor (Task Manager
  Cross-platform terminal system monitor (TUI) inspired by Windows Task Manager.
  Shows processes, CPU (per-core usage and temperatures), memory, disks,
  network interfaces, and system information. Supports Linux and Windows.
-Filename: ./apt/pool/main/l/lstat/lstat_0.1.0-1_amd64.deb
+Filename: pool/main/l/lstat/lstat_0.1.0-1_amd64.deb
 Size: 641052
 MD5sum: 500977e21cc4f30ba9d433119d2adeea
 SHA1: ff4885148ee44609324ffe6a435dce03dcfc859d
