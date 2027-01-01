@@ -4,6 +4,27 @@
 
 It supports **Linux** and **Windows** with platform-specific data collection backends while keeping the UI/platform model shared.
 
+[![Release](https://img.shields.io/github/v/release/badwoozie/lstat)](https://github.com/badwoozie/lstat/releases/latest)
+[![Release Build](https://github.com/badwoozie/lstat/actions/workflows/release.yml/badge.svg)](https://github.com/badwoozie/lstat/actions/workflows/release.yml)
+
+## Hızlı Kurulum (TR)
+
+**Linux (`curl`):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install.sh | bash
+```
+
+**Linux (`sudo apt install`):**
+```bash
+echo "deb [trusted=yes] https://badwoozie.github.io/lstat/apt stable main" | sudo tee /etc/apt/sources.list.d/lstat.list
+sudo apt update && sudo apt install lstat
+```
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install.ps1 | iex
+```
+
 ![screenshot 1](foto1.jpeg)
 ![screenshot 2](foto2.jpeg)
 
