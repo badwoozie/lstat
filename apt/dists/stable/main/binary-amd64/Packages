@@ -1,0 +1,18 @@
+Package: lstat
+Version: 0.1.0-1
+Architecture: amd64
+Section: utils
+Priority: optional
+Maintainer: badwoozie <badwoozie@users.noreply.github.com>
+Installed-Size: 1814
+Depends: libc6 (>= 2.39)
+Description: Cross-platform terminal task manager / system monitor (Task Manager style)
+ Cross-platform terminal system monitor (TUI) inspired by Windows Task Manager.
+ Shows processes, CPU (per-core usage and temperatures), memory, disks,
+ network interfaces, and system information. Supports Linux and Windows.
+Filename: ./apt/pool/main/l/lstat/lstat_0.1.0-1_amd64.deb
+Size: 641052
+MD5sum: 500977e21cc4f30ba9d433119d2adeea
+SHA1: ff4885148ee44609324ffe6a435dce03dcfc859d
+SHA256: e9fd146246d80e9548c4a4167f0473591940cd3b2f92debc0587b86e91f4637a
+

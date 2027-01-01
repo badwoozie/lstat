@@ -1,0 +1,11 @@
+Origin: lstat
+Label: lstat
+Suite: stable
+Codename: stable
+Version: 1.0
+Architectures: amd64
+Components: main
+Description: lstat APT repository
+SHA256:
+ 1183d6e0ba3ac92ef309209de14f889245a1b47328c190bf76cc2cbb248b85d0 737 main/binary-amd64/Packages
+ 9613d217bf7314a9428bba547ac69e3b0bd5171d0c420f2bc57dfc020160ff7e 508 main/binary-amd64/Packages.gz
