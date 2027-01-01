@@ -1,0 +1,13 @@
+﻿[package]
+name = "lstat"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform terminal task manager / system monitor (Task Manager style)"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+ratatui = "0.29"
+sysinfo = "0.30"
