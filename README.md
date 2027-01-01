@@ -7,26 +7,8 @@ It supports **Linux** and **Windows** with platform-specific data collection bac
 [![Release](https://img.shields.io/github/v/release/badwoozie/lstat)](https://github.com/badwoozie/lstat/releases/latest)
 [![Release Build](https://github.com/badwoozie/lstat/actions/workflows/release.yml/badge.svg)](https://github.com/badwoozie/lstat/actions/workflows/release.yml)
 
-## Hızlı Kurulum (TR)
-
-**Linux (`curl`):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install.sh | bash
-```
-
-**Linux (`sudo apt install`):**
-```bash
-echo "deb [trusted=yes] https://badwoozie.github.io/lstat/apt stable main" | sudo tee /etc/apt/sources.list.d/lstat.list
-sudo apt update && sudo apt install lstat
-```
-
-**Windows (PowerShell):**
-```powershell
-irm https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install.ps1 | iex
-```
-
-![screenshot 1](foto1.jpeg)
-![screenshot 2](foto2.jpeg)
+![Processes tab](assets/processes.jpeg)
+![Performance tab](assets/performance.jpeg)
 
 ## Features
 
@@ -77,11 +59,10 @@ sudo apt install lstat
 curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install-deb.sh | bash
 ```
 
-Or manual `.deb` download from [Releases](https://github.com/badwoozie/lstat/releases/latest):
+Or download the `.deb` asset from [Releases](https://github.com/badwoozie/lstat/releases/latest) and install it manually:
 
 ```bash
-curl -fLO https://github.com/badwoozie/lstat/releases/latest/download/lstat_0.1.1-1_amd64.deb
-sudo apt install ./lstat_0.1.1-1_amd64.deb
+sudo apt install ./lstat_<version>-1_amd64.deb
 ```
 
 > Prebuilt Linux binaries and `.deb` packages are built on `ubuntu-22.04` (glibc >= 2.35), so they run on Ubuntu 22.04/24.04+, Debian 12+, Linux Mint 21+, etc. On older distros use `cargo install --git https://github.com/badwoozie/lstat.git` or build from source.

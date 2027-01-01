@@ -5,7 +5,6 @@ edition = "2021"
 description = "Cross-platform terminal task manager / system monitor (Task Manager style)"
 license = "MIT"
 repository = "https://github.com/badwoozie/lstat"
-homepage = "https://github.com/badwoozie/lstat"
 
 [dependencies]
 anyhow = "1"
