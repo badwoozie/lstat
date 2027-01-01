@@ -100,18 +100,30 @@ jobs:
           rm -f apt/pool/main/l/lstat/*.deb
           cp ../linux-dist/*.deb apt/pool/main/l/lstat/
           cd apt
-          dpkg-scanpackages -m pool > dists/stable/main/binary-amd64/Packages
-          gzip -9fk dists/stable/main/binary-amd64/Packages
-          apt-ftparchive \
-            -o APT::FTPArchive::Release::Origin=lstat \
-            -o APT::FTPArchive::Release::Label=lstat \
-            -o APT::FTPArchive::Release::Suite=stable \
-            -o APT::FTPArchive::Release::Codename=stable \
-            -o APT::FTPArchive::Release::Version=1.0 \
-            -o APT::FTPArchive::Release::Architectures=amd64 \
-            -o APT::FTPArchive::Release::Components=main \
-            release dists/stable > release.tmp
-          mv release.tmp dists/stable/Release
+          P_FILE="dists/stable/main/binary-amd64/Packages"
+          PGZ_FILE="${P_FILE}.gz"
+          P_NAME="main/binary-amd64/Packages"
+          PGZ_NAME="${P_NAME}.gz"
+          dpkg-scanpackages -m pool > "$P_FILE"
+          gzip -9fk "$P_FILE"
+          {
+            echo "Origin: lstat"
+            echo "Label: lstat"
+            echo "Suite: stable"
+            echo "Codename: stable"
+            echo "Date: $(LC_ALL=C date -u +'%a, %d %b %Y %H:%M:%S GMT')"
+            echo "Version: 1.0"
+            echo "Architectures: amd64"
+            echo "Components: main"
+            echo "Description: lstat APT repository"
+            echo "MD5Sum:"
+            echo " $(md5sum "$P_FILE" | cut -d' ' -f1) $(stat -c%s "$P_FILE") $P_NAME"
+            echo " $(md5sum "$PGZ_FILE" | cut -d' ' -f1) $(stat -c%s "$PGZ_FILE") $PGZ_NAME"
+            echo "SHA256:"
+            echo " $(sha256sum "$P_FILE" | cut -d' ' -f1) $(stat -c%s "$P_FILE") $P_NAME"
+            echo " $(sha256sum "$PGZ_FILE" | cut -d' ' -f1) $(stat -c%s "$PGZ_FILE") $PGZ_NAME"
+          } > dists/stable/Release.tmp
+          mv dists/stable/Release.tmp dists/stable/Release
           cd ..
           touch .nojekyll
           git config user.name "github-actions[bot]"
