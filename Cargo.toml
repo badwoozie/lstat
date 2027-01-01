@@ -1,9 +1,11 @@
 ﻿[package]
 name = "lstat"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Cross-platform terminal task manager / system monitor (Task Manager style)"
 license = "MIT"
+repository = "https://github.com/badwoozie/lstat"
+homepage = "https://github.com/badwoozie/lstat"
 
 [dependencies]
 anyhow = "1"

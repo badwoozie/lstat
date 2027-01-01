@@ -16,11 +16,7 @@ fi
 arch="$(uname -m)"
 case "$arch" in
   x86_64|amd64) asset="lstat-linux-x86_64.tar.gz" ;;
-  aarch64|arm64) asset="lstat-linux-aarch64.tar.gz" ;;
-  *)
-    echo "Unsupported architecture: $arch" >&2
-    exit 1
-    ;;
+  *) echo "Unsupported architecture: $arch (prebuilt asset available for x86_64; build from source for $arch)" >&2; exit 1 ;;
 esac
 
 tmp="$(mktemp -d)"
@@ -44,13 +40,19 @@ if [ -z "$bin_path" ]; then
   echo "Binary not found in archive." >&2
   exit 1
 fi
-
 chmod +x "$bin_path"
-if [ -w "$INSTALL_DIR" ] 2>/dev/null; then
+
+if mkdir -p "$INSTALL_DIR" 2>/dev/null && [ -w "$INSTALL_DIR" ]; then
   install -m 0755 "$bin_path" "$INSTALL_DIR/$BIN"
 else
+  echo "Installing to $INSTALL_DIR (requires sudo)..."
+  sudo mkdir -p "$INSTALL_DIR"
   sudo install -m 0755 "$bin_path" "$INSTALL_DIR/$BIN"
 fi
 
 echo "Installed: $INSTALL_DIR/$BIN"
-"$INSTALL_DIR/$BIN" --version || true
+"$INSTALL_DIR/$BIN" --version
+case ":$PATH:" in
+  *":$INSTALL_DIR:"*) ;;
+  *) echo "Note: $INSTALL_DIR is not in your PATH. Add it or run $INSTALL_DIR/$BIN directly." ;;
+esac

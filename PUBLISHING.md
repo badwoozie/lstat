@@ -168,21 +168,20 @@ cargo install cargo-deb
 cargo deb
 ```
 
-## 9) Optional: GitHub Actions release automation (recommended)
+## 9) GitHub Actions release automation (active)
 
-Create `.github/workflows/release.yml` to build on tags (`v*`) for:
-- `windows-latest` (x86_64)
-- `ubuntu-latest` (x86_64)
+`.github/workflows/release.yml` is already configured and runs automatically on tags (`v*`):
+- `ubuntu-22.04` (x86_64): builds binary (glibc >= 2.35 baseline) + `.deb` via `cargo-deb`, packages `.tar.gz` and `SHA256SUMS-linux.txt`
+- `windows-latest` (x86_64): builds `.exe` and packages `.zip` + `SHA256SUMS-windows.txt`
+- Publishes both versioned (`lstat-vX.Y.Z-...`) and unversioned (`lstat-linux-x86_64.tar.gz`, `lstat-windows-x86_64.zip`) asset names via `softprops/action-gh-release`
+- Updates the APT repository under `apt/` on the `gh-pages` branch (served at `https://badwoozie.github.io/lstat/apt`)
 
-Typical flow:
-1. Trigger on tag push
-2. Install Rust
-3. `cargo build --release`
-4. Package artifacts (`zip`/`tar.gz`)
-5. Generate SHA256 sums
-6. Upload to GitHub Release via `softprops/action-gh-release`
-
-This avoids manual cross-machine packaging mistakes.
+To release a new version:
+```bash
+# bump version in Cargo.toml, commit and push main
+git tag v0.1.2
+git push origin v0.1.2
+```
 
 ## 10) Suggested asset names
 

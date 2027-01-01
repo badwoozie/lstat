@@ -38,9 +38,11 @@ curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/instal
 
 Installs the latest release binary to `/usr/local/bin/lstat` (uses `sudo` only if needed).
 
-### Linux (sudo apt install via APT repo)
+### Linux (sudo apt install)
 
-Ubuntu 24.04+ (glibc >= 2.39), x86_64:
+**Option A - APT repository (auto-updates with new releases):**
+
+Debian / Ubuntu x86_64 (Ubuntu 22.04+, glibc >= 2.35):
 
 ```bash
 echo "deb [trusted=yes] https://badwoozie.github.io/lstat/apt stable main" | sudo tee /etc/apt/sources.list.d/lstat.list
@@ -48,24 +50,25 @@ sudo apt update
 sudo apt install lstat
 ```
 
-Or one-line `.deb` install via curl + `sudo apt install ./...`:
+**Option B - One-command `.deb` download + `sudo apt install`:**
 
 ```bash
-curl -fsSL https://api.github.com/repos/badwoozie/lstat/releases/latest | grep -oE 'https://[^"]*amd64\.deb' | head -n1 | xargs -I{} bash -c 'curl -fL "{}" -o /tmp/lstat.deb && sudo apt install -y /tmp/lstat.deb'
+curl -fsSL https://raw.githubusercontent.com/badwoozie/lstat/main/scripts/install-deb.sh | bash
 ```
 
 Or manual `.deb` download from [Releases](https://github.com/badwoozie/lstat/releases/latest):
 
 ```bash
-sudo apt install ./lstat_*_amd64.deb
+curl -fLO https://github.com/badwoozie/lstat/releases/latest/download/lstat_0.1.1-1_amd64.deb
+sudo apt install ./lstat_0.1.1-1_amd64.deb
 ```
 
-> Prebuilt Linux packages are built on `ubuntu-latest` (glibc >= 2.39). For older distros (e.g. Ubuntu 22.04), use `cargo install --git https://github.com/badwoozie/lstat.git` or build from source.
+> Prebuilt Linux binaries and `.deb` packages are built on `ubuntu-22.04` (glibc >= 2.35), so they run on Ubuntu 22.04/24.04+, Debian 12+, Linux Mint 21+, etc. On older distros use `cargo install --git https://github.com/badwoozie/lstat.git` or build from source.
 
 ### Linux (manual binary)
 
 ```bash
-curl -LO https://github.com/badwoozie/lstat/releases/latest/download/lstat-linux-x86_64.tar.gz
+curl -fLO https://github.com/badwoozie/lstat/releases/latest/download/lstat-linux-x86_64.tar.gz
 tar -xzf lstat-linux-x86_64.tar.gz
 sudo install -m 0755 lstat /usr/local/bin/lstat
 ```
@@ -160,9 +163,10 @@ Project layout:
 
 ## Packaging / Releases
 
-- GitHub Actions workflow (`.github/workflows/release.yml`) builds release assets on version tags (`v*`).
-- Linux: `.tar.gz` + `.deb` (+ SHA256 checksums)
-- Windows: `.zip` (+ SHA256 checksum)
+- GitHub Actions workflow (`.github/workflows/release.yml`) builds and publishes everything automatically on version tags (`v*`):
+  - Linux: `lstat-linux-x86_64.tar.gz` (plus versioned name), `lstat_*_amd64.deb`, `SHA256SUMS-linux.txt`
+  - Windows: `lstat-windows-x86_64.zip` (plus versioned name), `SHA256SUMS-windows.txt`
+  - APT repository on the `gh-pages` branch (`apt/`) is refreshed automatically for each new release.
 
 ## License
 

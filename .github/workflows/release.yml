@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -20,15 +20,18 @@ jobs:
         run: cargo install cargo-deb --locked
       - name: Build .deb
         run: cargo deb --no-build
-      - name: Package tar.gz
+      - name: Package tar.gz and checksums
         run: |
+          set -euo pipefail
           ver="${GITHUB_REF_NAME}"
-          mkdir -p dist/pkg
-          cp target/release/lstat dist/pkg/lstat
-          cp README.md LICENSE dist/pkg/
-          tar -C dist/pkg -czf "dist/lstat-${ver}-linux-x86_64.tar.gz" .
+          mkdir -p pkg-root dist
+          cp target/release/lstat pkg-root/lstat
+          cp README.md LICENSE pkg-root/
+          tar -C pkg-root -czf "dist/lstat-${ver}-linux-x86_64.tar.gz" .
+          cp "dist/lstat-${ver}-linux-x86_64.tar.gz" "dist/lstat-linux-x86_64.tar.gz"
           cp target/debian/*.deb dist/
-          cd dist && sha256sum lstat-${ver}-linux-x86_64.tar.gz *.deb > SHA256SUMS-linux.txt
+          cd dist
+          sha256sum "lstat-${ver}-linux-x86_64.tar.gz" lstat-linux-x86_64.tar.gz *.deb > SHA256SUMS-linux.txt
       - uses: actions/upload-artifact@v4
         with:
           name: linux-assets
@@ -41,17 +44,21 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Build
         run: cargo build --release
-      - name: Package zip
+      - name: Package zip and checksums
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}"
-          New-Item -ItemType Directory -Force -Path dist/pkg | Out-Null
-          Copy-Item target/release/lstat.exe dist/pkg/
-          Copy-Item README.md dist/pkg/
-          Copy-Item LICENSE dist/pkg/
-          Compress-Archive -Path dist/pkg/* -DestinationPath "dist/lstat-$ver-windows-x86_64.zip" -Force
-          $h = (Get-FileHash "dist/lstat-$ver-windows-x86_64.zip" -Algorithm SHA256).Hash.ToLower()
-          "$h  lstat-$ver-windows-x86_64.zip" | Out-File -FilePath dist/SHA256SUMS-windows.txt -Encoding ascii
+          New-Item -ItemType Directory -Force -Path pkg-root, dist | Out-Null
+          Copy-Item target/release/lstat.exe pkg-root/
+          Copy-Item README.md, LICENSE pkg-root/
+          Compress-Archive -Path pkg-root/* -DestinationPath "dist/lstat-$ver-windows-x86_64.zip" -Force
+          Copy-Item "dist/lstat-$ver-windows-x86_64.zip" "dist/lstat-windows-x86_64.zip" -Force
+          $lines = @()
+          foreach ($f in @("lstat-$ver-windows-x86_64.zip", "lstat-windows-x86_64.zip")) {
+            $h = (Get-FileHash "dist/$f" -Algorithm SHA256).Hash.ToLower()
+            $lines += "$h  $f"
+          }
+          $lines | Out-File -FilePath dist/SHA256SUMS-windows.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: windows-assets
@@ -71,3 +78,48 @@ jobs:
           generate_release_notes: true
           files: |
             dist/*
+
+  apt-repo:
+    needs: build-linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-assets
+          path: linux-dist
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-site
+          fetch-depth: 1
+      - name: Update APT repository on gh-pages
+        run: |
+          set -euo pipefail
+          cd gh-pages-site
+          mkdir -p apt/pool/main/l/lstat apt/dists/stable/main/binary-amd64
+          rm -f apt/pool/main/l/lstat/*.deb
+          cp ../linux-dist/*.deb apt/pool/main/l/lstat/
+          cd apt
+          dpkg-scanpackages -m pool > dists/stable/main/binary-amd64/Packages
+          gzip -9fk dists/stable/main/binary-amd64/Packages
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin=lstat \
+            -o APT::FTPArchive::Release::Label=lstat \
+            -o APT::FTPArchive::Release::Suite=stable \
+            -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Version=1.0 \
+            -o APT::FTPArchive::Release::Architectures=amd64 \
+            -o APT::FTPArchive::Release::Components=main \
+            release dists/stable > release.tmp
+          mv release.tmp dists/stable/Release
+          cd ..
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "APT repository already up to date."
+            exit 0
+          fi
+          git add -A
+          git commit -m "APT: publish ${GITHUB_REF_NAME} (stable/main amd64)"
+          git push origin gh-pages
