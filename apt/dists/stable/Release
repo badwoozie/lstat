@@ -2,14 +2,14 @@ Origin: lstat
 Label: lstat
 Suite: stable
 Codename: stable
-Date: Fri, 01 Jan 2027 11:13:09 GMT
+Date: Fri, 01 Jan 2027 11:19:04 GMT
 Version: 1.0
 Architectures: amd64
 Components: main
 Description: lstat APT repository
 MD5Sum:
- f1cf9f16482bc1ace4af461523b1a812 731 main/binary-amd64/Packages
- 705ac22b87369e1c524a3ee0cb91de6c 504 main/binary-amd64/Packages.gz
+ 576955d8826c0310190037de447446d1 776 main/binary-amd64/Packages
+ e8d118ba4d785a44ed14322855e9b26e 533 main/binary-amd64/Packages.gz
 SHA256:
- ccc449518f3e2e48b749d050f89605638e6c39bc042c6934048e4c2bbe6e1607 731 main/binary-amd64/Packages
- 36e171eb037ea8baaf426e7b91506adbf3eeb60d05e422098018c26d62184e4b 504 main/binary-amd64/Packages.gz
+ ae8e96ef7cbb34f8d17a0d0b1414e6126799cb51f9ff313344de16718433d300 776 main/binary-amd64/Packages
+ ee9b0154fbca8bf9e4f01894e43d7dbaf024968c94792b9186245e7cc53b4817 533 main/binary-amd64/Packages.gz
