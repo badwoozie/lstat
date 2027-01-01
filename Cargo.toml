@@ -11,3 +11,20 @@ clap = { version = "4", features = ["derive"] }
 crossterm = "0.28"
 ratatui = "0.29"
 sysinfo = "0.30"
+
+[package.metadata.deb]
+maintainer = "badwoozie <badwoozie@users.noreply.github.com>"
+copyright = "2026, badwoozie"
+license-file = ["LICENSE", "4"]
+extended-description = """\
+Cross-platform terminal system monitor (TUI) inspired by Windows Task Manager.
+Shows processes, CPU (per-core usage and temperatures), memory, disks,
+network interfaces, and system information. Supports Linux and Windows.
+"""
+section = "utils"
+priority = "optional"
+assets = [
+    ["target/release/lstat", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/lstat/README.md", "644"],
+    ["LICENSE", "usr/share/doc/lstat/LICENSE", "644"],
+]
